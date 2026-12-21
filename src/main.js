@@ -21,7 +21,7 @@ const treeSprites={
 };
 function img(p){
  if(p.image)return '<img src="'+p.image+'" alt="'+esc(p.name||'')+'">';
- const n=(p.name||'').trim().replace(/^درخت\\s*/,'').replace(/\\s+(شماره|#)?\\s*\\d+$/,'').trim();
+ let n=(p.name||'').trim();if(n.startsWith('درخت '))n=n.slice(5);n=n.replace(/ شماره ?\\d+$/,'').trim();
  if(p.type==='tree'&&treeSprites[n]!==undefined){
   const i=treeSprites[n],col=i%5,row=Math.floor(i/5),x=col*25,y=row*(100/3);
   return '<span class="tree-sprite" role="img" aria-label="'+esc(p.name)+'" style="--sprite-x:'+x+'%;--sprite-y:'+y+'%"></span>';
