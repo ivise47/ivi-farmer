@@ -13,18 +13,26 @@ const today=()=>new Date().toISOString().slice(0,10);
 const faDate=d=>d?new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium'}).format(new Date(d+'T12:00:00')):'بدون تاریخ';
 const nav=[['plants','گیاهان و درختان','🌿'],['supplies','کودها و سموم','🧴'],['tasks','یادداشت‌ها و کارها','📝'],['settings','تنظیمات','⚙️']];
 function heading(k,t,a=''){return `<div class="page-heading"><div><span class="eyebrow">${k}</span><h1>${t}</h1></div>${a}</div>`}
-const fruitColors={'سیب':'#e84b45','درخت سیب':'#e84b45','گردو':'#8a633c','درخت گردو':'#8a633c','گلابی':'#a6bd48','گیلاس':'#b51f38','آلبالو':'#a51e35','هلو':'#f18c62','شلیل':'#ed784b','زردآلو':'#f2a33a','آلو':'#6652a4','بادام':'#b88b4c','پسته':'#7a9d4c','انار':'#bd3438','انجیر':'#76519b','انگور':'#684b9b','پرتقال':'#ed8a24','نارنگی':'#f39a32','لیمو':'#d4c83a','زیتون':'#596c37','خرمالو':'#ed7833','توت':'#76509b'};
+const treeSprites={
+ 'سیب':0,'گلابی':1,'گیلاس':2,'آلبالو':3,'هلو':4,'شلیل':4,'زردآلو':4,
+ 'آلو':5,'پرتقال':6,'گردو':8,'بادام':9,'شکوفه بادام':10,'انار':11,'انجیر':12,'انگور':13,
+ 'نارنج':14,'نارنگی':15,'لیمو':16,'زیتون':17,'خرمالو':18,'توت':19,'توت سفید':19,'توت سیاه':19,
+ 'پسته':8
+};
 function img(p){
- if(p.image)return '<img src="'+p.image+'" alt="">';
- const n=(p.name||'').trim(),tree=p.type==='tree',fruit=fruitColors[n]||fruitColors[n.replace(/^درخت /,'')]||'#d9a34b';
- const leaves=tree?'<path d="M50 78 C18 65 13 38 31 27 C39 12 61 12 69 27 C88 36 82 65 50 78Z" fill="#4d8a57"/><path d="M50 76 C28 59 32 31 50 22 C68 31 72 59 50 76Z" fill="#75a96a"/><path d="M50 73 L50 93" stroke="#79563a" stroke-width="7" stroke-linecap="round"/>':'<path d="M50 92 C49 67 47 42 50 20" stroke="#3e8051" stroke-width="4" fill="none"/><path d="M50 71 C17 72 15 45 29 39 C42 38 49 53 50 71Z M50 58 C80 59 86 34 70 27 C57 28 51 42 50 58Z M50 45 C28 41 30 17 43 14 C52 17 54 31 50 45Z" fill="#5f9b65"/><path d="M50 91 L50 99" stroke="#79563a" stroke-width="4"/>'
- const berries=tree?'<g fill="'+fruit+'"><circle cx="30" cy="44" r="5"/><circle cx="68" cy="42" r="5"/><circle cx="42" cy="60" r="5"/><circle cx="60" cy="59" r="5"/><circle cx="50" cy="31" r="4"/></g>':'';
- return '<svg class="plant-vector" viewBox="0 0 100 110" role="img" aria-label="'+esc(n)+'" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="101" rx="29" ry="5" fill="#9ab99b" opacity=".28"/>'+leaves+berries+'</svg>'
+ if(p.image)return '<img src="'+p.image+'" alt="'+esc(p.name||'')+'">';
+ const n=(p.name||'').trim().replace(/^درخت\\s*/,'').replace(/\\s+(شماره|#)?\\s*\\d+$/,'').trim();
+ if(p.type==='tree'&&treeSprites[n]!==undefined){
+  const i=treeSprites[n],col=i%5,row=Math.floor(i/5),x=col*25,y=row*(100/3);
+  return '<span class="tree-sprite" role="img" aria-label="'+esc(p.name)+'" style="--sprite-x:'+x+'%;--sprite-y:'+y+'%"></span>';
+ }
+ const leaves='<svg class="plant-vector" viewBox="0 0 100 110" role="img" aria-label="'+esc(n)+'" xmlns="http://www.w3.org/2000/svg"><path d="M50 95 C49 70 48 42 50 18" stroke="#3e8051" stroke-width="4" fill="none"/><path d="M50 72 C15 73 15 44 29 38 C42 38 49 53 50 72Z M50 59 C81 60 86 34 70 27 C57 28 51 43 50 59Z M50 44 C28 41 30 17 43 14 C52 17 54 31 50 44Z" fill="#5f9b65"/></svg>';
+ return p.type==='tree'?'<span class="tree-sprite tree-sprite-fallback" role="img" aria-label="درخت"></span>':leaves;
 }
 function picker(name,value,options,cls=''){return '<div class="custom-picker '+cls+'"><input type="hidden" name="'+name+'" value="'+esc(value)+'"><button type="button" class="picker-trigger" data-picker="'+name+'">'+esc((options.find(x=>x[0]===value)||options[0]||['','انتخاب'])[1])+' <span>⌄</span></button><div class="picker-options" hidden>'+options.map(([v,t])=>'<button type="button" data-pick-value="'+esc(v)+'">'+esc(t)+'</button>').join('')+'</div></div>'}
 function render(){
  document.documentElement.dataset.theme=data.theme;
- $('#app').innerHTML=`<div class="app-shell"><header class="topbar"><div class="brand"><div class="brand-mark">ivi</div><div><strong>IVI <span>FARMER</span></strong><small>همراه سبز خانه و باغ</small></div></div></header><main>${section==='plants'?plantsPage():section==='supplies'?suppliesPage():section==='tasks'?tasksPage():settingsPage()}</main><nav class="bottom-nav">${nav.map(([id,l,i])=>`<button class="nav-item ${section===id?'active':''}" data-sec="${id}"><b>${i}</b><span>${l}</span></button>`).join('')}</nav><footer class="app-footer">IVI Farmer · Mahdi Rahimi</footer>${modal?modalView():''}</div>`;
+ $('#app').innerHTML=`<div class="app-shell"><header class="topbar"><div class="brand"><div class="brand-copy"><strong>IVI Farmer</strong><small>همراه سبز خانه و باغ</small></div></div></header><main>${section==='plants'?plantsPage():section==='supplies'?suppliesPage():section==='tasks'?tasksPage():settingsPage()}</main><nav class="bottom-nav">${nav.map(([id,l,i])=>`<button class="nav-item ${section===id?'active':''}" data-sec="${id}"><b>${i}</b><span>${l}</span></button>`).join('')}</nav><footer class="app-footer">IVI Farmer · Mahdi Rahimi</footer>${modal?modalView():''}</div>`;
  bind();
 }
 function plantsPage(){
