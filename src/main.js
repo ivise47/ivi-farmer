@@ -66,8 +66,9 @@ function area(l,n){return `<label class="form-field"><span>${l}</span><textarea 
 function selectField(l,n,opts){return `<label class="form-field"><span>${l}</span><select name="${n}">${opts.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>`}
 function open(title,body,submit,fn){modal={title,body,submit,fn};render()}
 function modalView(){return `<div class="modal-backdrop" data-close><form class="modal" id="modal-form"><div class="modal-head"><h2>${modal.title}</h2><button type="button" class="close-button" data-close>×</button></div><div class="modal-body">${modal.body}</div><button class="primary-button modal-submit">${modal.submit}</button></form></div>`}
-function schedulePlant(p){
+async function schedulePlant(p){
  if(!p.watering?.active||!data.reminders)return;
+ if(Capacitor.isNativePlatform()){try{let perm=await LocalNotifications.checkPermissions();if(perm.display!=='granted')perm=await LocalNotifications.requestPermissions();if(perm.display!=='granted')return}catch{return}}
  const w=p.watering;if(!w.next)return;
  const when=new Date(w.next+'T'+(w.time||'08:00')+':00');
  if(when.getTime()<Date.now())return;
