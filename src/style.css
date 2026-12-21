@@ -79,3 +79,32 @@
 @media(max-width:380px){.nav-item{font-size:9px}.home-summary{font-size:9px}.brand strong{font-size:14px}}
 
 .plant-vector{display:block;width:100%;height:100%;max-width:120px;max-height:120px;margin:auto;filter:drop-shadow(0 5px 5px rgba(28,70,40,.08))}.plant-art .plant-vector{padding:8px}.detail-plant-art .plant-vector{padding:5px}
+
+
+/* 1.2.1 visual corrections */
+.topbar{justify-content:center;margin:0 0 18px;padding:10px 0 14px;border-bottom:1px solid var(--line)}
+.topbar .brand{justify-content:center;text-align:center;gap:12px}
+.topbar .brand-mark{width:46px;height:46px;border-radius:16px}
+.topbar .brand>div:last-child{text-align:center}
+.page-heading,.settings-group,.about-card,.detail-hero,.info-card,.task-summary,.empty-card{border-radius:22px}
+.plant-card,.supply-card,.task-grid-card,.task-card{border-radius:22px}
+.plant-art,.detail-plant-art,.supply-art{border-radius:17px}
+.primary-button,.soft-button,.pill,.picker-trigger,.check-button,.close-button{border-radius:15px}
+.modal{border-radius:28px 28px 22px 22px}
+.modal-head h2{letter-spacing:-.2px}
+.task-grid-card{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;margin:0;padding:12px;background:var(--surface);box-shadow:var(--shadow)}
+.task-grid-card .task-card-art{display:grid;place-items:center;min-height:92px;border-radius:17px;background:var(--soft);font-size:38px}
+.task-grid-card.note-card .task-card-art{background:linear-gradient(145deg,#e7f1e5,#f4f8ee)}
+.task-grid-card.work-card .task-card-art{background:linear-gradient(145deg,#e1eee3,#edf3e7)}
+.task-card-content{display:flex;flex-direction:column;gap:5px;min-width:0}
+.task-card-content>strong{font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.task-card-content>small{font-size:10px;color:var(--muted)}
+.task-card-content p{margin:0;color:var(--muted);font-size:10px;line-height:1.8;overflow-wrap:anywhere}
+.task-card-content .linked-plant{color:var(--green);font-weight:700}
+.task-card-actions{display:flex;align-items:center;justify-content:space-between;margin-top:5px;padding-top:7px;border-top:1px solid var(--line)}
+.task-card-actions .more-button{padding:5px 8px;border-radius:10px;background:var(--soft);font-size:10px}
+.task-grid-card.is-done{opacity:.72}
+.task-grid-card.is-done .task-card-art{filter:grayscale(.35)}
+.item-number{display:inline-block;margin-right:4px;padding:2px 6px;border-radius:8px;background:var(--soft);color:var(--green);font-size:9px;font-weight:600}
+.card-grid:has(.task-grid-card){align-items:stretch}
+@media(max-width:360px){.task-grid-card{padding:9px}.task-grid-card .task-card-art{min-height:78px}}
