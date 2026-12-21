@@ -1,0 +1,7 @@
+{
+  "appId": "com.ivi.farmer",
+  "appName": "IVI Farmer",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#f2f8f1"
+}
