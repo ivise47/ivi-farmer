@@ -51,3 +51,29 @@
 .empty-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 18px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}.empty-icon{font-size:38px}.empty-card h3{font-size:14px}.empty-card p{font-size:11px;color:var(--muted)}
 .plant-card small{margin-top:4px;color:var(--green);font-size:10px}
 .plant-art img{width:100%;height:100%;object-fit:contain;padding:5px}
+
+
+/* IVI Farmer 1.2.0 refinements */
+.topbar{margin:0 -2px 16px;padding:8px 2px 12px;border-bottom:1px solid var(--line)}
+.brand{gap:11px}.brand-mark{width:39px;height:39px;border-radius:13px;font-size:22px;box-shadow:0 5px 14px rgba(36,99,68,.15)}
+.brand strong{font-size:15px;letter-spacing:.15px}.brand strong span{font-size:10px;letter-spacing:1.6px;color:var(--green2);margin-right:4px}.brand small{font-size:10px}
+.bottom-nav{min-height:76px;padding:9px 7px calc(11px + env(safe-area-inset-bottom));box-shadow:0 -8px 25px rgba(28,67,43,.07);border-radius:17px 17px 0 0}
+.nav-item{min-height:57px;justify-content:center;gap:6px;padding:6px 2px;font-size:10px;border-radius:12px}.nav-item b{font-size:23px;line-height:1.2}.nav-item.active{background:var(--soft)}
+.app-shell{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.home-summary{display:flex;justify-content:space-between;gap:8px;margin:0 0 15px;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);font-size:10px}
+.location-row{margin:8px 0 12px}.location-picker{flex:1;min-width:0}
+.custom-picker{position:relative;width:100%;min-width:0}
+.picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:43px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit;font-size:12px;text-align:right}
+.picker-trigger span{color:var(--green);font-size:16px}
+.picker-options{position:absolute;z-index:40;top:calc(100% + 5px);right:0;left:0;max-height:230px;overflow:auto;padding:5px;border:1px solid var(--line);border-radius:13px;background:var(--surface);box-shadow:0 12px 35px rgba(0,0,0,.15)}
+.picker-options[hidden]{display:none}.picker-options button{display:block;width:100%;padding:11px 10px;border:0;border-radius:9px;background:transparent;color:var(--text);font:inherit;font-size:12px;text-align:right}
+.picker-options button:active,.picker-options button:hover{background:var(--soft);color:var(--green)}
+.form-field .custom-picker{width:100%}.form-field .picker-trigger{min-height:44px;background:var(--bg)}
+.species-art{display:grid;place-items:center;width:100%;height:100%;font-size:56px;line-height:1}
+.plant-art{background:linear-gradient(145deg,var(--soft),var(--surface))}
+.supply-art{position:relative;display:flex;align-items:center;justify-content:center;gap:9px}
+.supply-art span{font-size:39px}.supply-art small{font-size:10px;font-weight:700;color:var(--green)}
+.fertilizer-art{background:linear-gradient(135deg,#e5f1df,#f5f8e9)}.pesticide-art{background:linear-gradient(135deg,#e2eee5,#f4eee0)}
+.shared-watering{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:11px;color:var(--text);line-height:1.8}
+.shared-watering input{width:18px;height:18px;accent-color:var(--green);flex:none}
+@media(max-width:380px){.nav-item{font-size:9px}.home-summary{font-size:9px}.brand strong{font-size:14px}}
