@@ -108,3 +108,11 @@
 .item-number{display:inline-block;margin-right:4px;padding:2px 6px;border-radius:8px;background:var(--soft);color:var(--green);font-size:9px;font-weight:600}
 .card-grid:has(.task-grid-card){align-items:stretch}
 @media(max-width:360px){.task-grid-card{padding:9px}.task-grid-card .task-card-art{min-height:78px}}
+
+
+.task-grid{align-items:stretch;gap:12px}
+.archived-item{align-items:center}
+.archived-item>div{flex:1;min-width:0}
+.archived-thumb{width:52px;height:52px;display:grid;place-items:center;overflow:hidden;border-radius:14px;background:var(--soft);flex:none}
+.archived-thumb img{width:100%;height:100%;object-fit:contain}
+.archived-thumb .plant-vector{width:100%;height:100%;padding:3px}
