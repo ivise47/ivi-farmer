@@ -244,3 +244,9 @@
 .task-kind-option strong,.task-kind-option small{word-spacing:.12em}
 .task-card-content>strong,.task-card-content p,.task-card-content>small,.task-card strong,.task-card small,.log-item strong,.log-item small{line-height:1.9;word-spacing:.12em}
 .card-grid{gap:13px}
+
+
+/* GitHub repository link in the About section */
+.repo-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:5px 0 3px;padding:10px 15px;border:1px solid color-mix(in srgb,var(--green) 28%,var(--line));border-radius:14px;background:linear-gradient(135deg,var(--soft),var(--surface));color:var(--green);font-size:11px;font-weight:800;text-decoration:none;line-height:1.9;word-spacing:.12em;transition:transform .15s,background .15s}
+.repo-link:active{transform:scale(.98)}
+.repo-link:focus-visible{outline:2px solid var(--green);outline-offset:3px}
