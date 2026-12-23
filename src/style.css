@@ -227,3 +227,20 @@
 .form-field input::placeholder,.form-field textarea::placeholder{color:color-mix(in srgb,var(--muted) 75%,transparent);font-size:10px}
 .form-field textarea{min-height:94px}
 @media(max-width:350px){.form-pair{gap:7px}.form-intro{padding:10px}.form-intro-icon{width:40px;height:40px}.form-hint-card{padding:8px}}
+
+/* Readable spacing and soft color separation for every in-app option list */
+.filter-pills{display:flex;flex-wrap:wrap;align-items:center;gap:10px!important;margin:2px 0 16px}
+.filter-pills .pill{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 15px;margin:1px;border-radius:14px;line-height:1.8;word-spacing:.14em;white-space:nowrap;background:linear-gradient(145deg,var(--surface),var(--bg))}
+.filter-pills .pill.active{background:linear-gradient(135deg,#dcefdc,#edf6df);border:1px solid #b9d8b8;color:#28633d}
+.picker-options{gap:9px!important;padding:10px!important}
+.picker-options:has(button:nth-child(5)),.picker-options:has(button:nth-child(6)){column-gap:9px!important;row-gap:9px!important}
+.picker-options button{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-width:0;min-height:43px;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(140deg,var(--surface),var(--soft));font-size:11px;line-height:1.9;word-spacing:.18em;white-space:normal;overflow-wrap:break-word}
+.picker-options button:nth-child(4n+2){background:linear-gradient(140deg,#f4f3df,#fbf9ed);border-color:#e8e4c4}
+.picker-options button:nth-child(4n+3){background:linear-gradient(140deg,#e6f0ed,#f2f7f3);border-color:#d3e4d8}
+.picker-options button:nth-child(4n){background:linear-gradient(140deg,#e8eef5,#f4f7fa);border-color:#d8e1eb}
+.picker-options button:hover,.picker-options button:focus{background:linear-gradient(135deg,#dcefdc,#edf6df);border-color:#a9cfae;color:#245d38}
+.task-kind-picker{gap:12px!important}
+.task-kind-option{padding:14px!important;line-height:1.9}
+.task-kind-option strong,.task-kind-option small{word-spacing:.12em}
+.task-card-content>strong,.task-card-content p,.task-card-content>small,.task-card strong,.task-card small,.log-item strong,.log-item small{line-height:1.9;word-spacing:.12em}
+.card-grid{gap:13px}
