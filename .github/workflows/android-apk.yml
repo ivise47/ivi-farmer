@@ -27,7 +27,7 @@ jobs:
         run: |
           mkdir -p public/assets/trees
           unzip -o "ivi-farmer-tree-png-transparent (1).zip" -d /tmp/ivi-tree-png
-          find /tmp/ivi-tree-png -type f -iname '*.png' -exec cp {} public/assets/trees/ \\;
+          find /tmp/ivi-tree-png -type f -iname '*.png' -exec cp {} public/assets/trees/ \;
           count=$(find public/assets/trees -maxdepth 1 -type f -iname '*.png' | wc -l)
           echo "Extracted $count tree PNG files"
           test "$count" -eq 20
