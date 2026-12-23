@@ -131,3 +131,19 @@
 .detail-plant-art .tree-sprite{width:90px;height:90px;min-height:90px;background-size:500% 400%}
 .archived-thumb .tree-sprite{width:52px;height:52px;min-height:52px;background-size:500% 400%}
 .plant-art img,.detail-plant-art img{object-fit:contain;padding:3px}
+
+
+/* Compact, visual task/note creation */
+.task-kind-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:2px 0 17px}
+.task-kind-option{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;padding:13px 12px;border:1px solid var(--line);border-radius:17px;background:var(--surface);color:var(--text);text-align:right;transition:border-color .15s,background .15s,transform .15s}
+.task-kind-option .kind-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;background:var(--soft);color:var(--green);font-size:23px;font-weight:800}
+.task-kind-option strong{font-size:13px}
+.task-kind-option small{font-size:10px;line-height:1.6;color:var(--muted)}
+.task-kind-option.active{border-color:var(--green);background:var(--soft);box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 12%,transparent)}
+.task-kind-option.active .kind-icon{background:var(--green);color:white}
+.picker-options:has(button:nth-child(6)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:190px;padding:7px}
+.picker-options:has(button:nth-child(6)) button{min-width:0;min-height:38px;padding:8px 9px;border-radius:10px;background:var(--bg);font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.modal{max-height:min(86dvh,760px);overflow:hidden}
+.modal-body{max-height:calc(86dvh - 135px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:8px}
+.modal-submit{flex:none}
+@media(max-width:350px){.task-kind-option{padding:10px 9px}.task-kind-option small{font-size:9px}}
