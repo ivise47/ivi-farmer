@@ -14,12 +14,12 @@ const faDate=d=>d?new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium'}).format(n
 const nav=[['plants','گیاهان و درختان','🌿'],['supplies','کودها و سموم','🧴'],['tasks','یادداشت‌ها و کارها','📝'],['settings','تنظیمات','⚙️']];
 function heading(k,t,a=''){return `<div class="page-heading"><div><span class="eyebrow">${k}</span><h1>${t}</h1></div>${a}</div>`}
 const treeSprites={
- 'سیب':0,'گلابی':1,'گیلاس':2,'آلبالو':3,'هلو':4,'شلیل':4,'زردآلو':4,
- 'آلو':5,'پرتقال':6,'گردو':8,'بادام':9,'شکوفه بادام':10,'انار':11,'انجیر':12,'انگور':13,
- 'نارنج':14,'نارنگی':15,'لیمو':16,'زیتون':17,'خرمالو':18,'توت':19,'توت سفید':19,'توت سیاه':19,
- 'پسته':8
+ 'سیب':0,'گلابی':1,'گیلاس':2,'آلبالو':3,'هلو':4,'شلیل':5,'زردآلو':6,'آلو':7,
+ 'گردو':8,'بادام':9,'شکوفه بادام':9,'پسته':10,'انار':11,'انجیر':12,'انگور':13,
+ 'پرتقال':14,'نارنج':14,'نارنگی':15,'لیمو':16,'زیتون':17,'خرمالو':18,
+ 'توت':19,'توت سفید':19,'توت سیاه':19
 };
-const treePngs={0:'apple',1:'pear',2:'cherry',3:'sour_cherry',4:'peach',5:'plum_red',6:'orange',7:'plum_blue',8:'walnut',9:'almond',10:'almond_blossom',11:'pomegranate',12:'fig',13:'grape',14:'orange_tree',15:'mandarin',16:'lemon',17:'olive',18:'persimmon',19:'mulberry'};
+const treePngs={0:'apple',1:'pear',2:'cherry',3:'sour-cherry',4:'peach',5:'nectarine',6:'apricot',7:'plum',8:'walnut',9:'almond',10:'pistachio',11:'pomegranate',12:'fig',13:'grape',14:'orange',15:'mandarin',16:'lemon',17:'olive',18:'persimmon',19:'mulberry'};
 function img(p){
  if(p.image)return '<img src="'+p.image+'" alt="'+esc(p.name||'')+'">';
  let n=(p.name||'').trim();if(n.startsWith('درخت '))n=n.slice(5);n=n.replace(/\s+(شماره\s*)?\d+$/,'').trim();
