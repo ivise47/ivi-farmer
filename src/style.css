@@ -186,3 +186,13 @@
  .field-label{font-size:10px!important}
  .task-kind-option{min-height:108px;padding:10px}
 }
+
+
+/* Individual transparent tree PNGs replace the low-resolution green sprite when present */
+.tree-art-wrap{position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:96px;overflow:hidden}
+.tree-png-art{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 5px 7px rgba(27,65,35,.10))}
+.tree-art-wrap .tree-sprite{display:none;position:absolute;inset:0;width:100%;height:100%;min-height:0;background-size:500% 400%;border-radius:0}
+.plant-art .tree-art-wrap{height:100%;min-height:100px;padding:4px;background:transparent}
+.detail-plant-art .tree-art-wrap{width:100%;height:100%;min-height:0;padding:2px;background:transparent}
+.archived-thumb .tree-art-wrap{width:100%;height:100%;min-height:0;padding:2px;background:transparent}
+.task-kind-picker{grid-column:1/-1}
