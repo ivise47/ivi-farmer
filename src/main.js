@@ -25,7 +25,7 @@ function img(p){
  let n=(p.name||'').trim();if(n.startsWith('درخت '))n=n.slice(5);n=n.replace(/\s+(شماره\s*)?\d+$/,'').trim();
  if(p.type==='tree'&&treeSprites[n]!==undefined){
   const i=treeSprites[n],col=i%5,row=Math.floor(i/5),x=col*25,y=row*(100/3),file=treePngs[i];
-  return '<span class="tree-art-wrap"><img class="tree-png-art" src="./assets/trees/'+file+'.png" alt="'+esc(p.name)+'" onerror="this.style.display=\\'none\\';this.nextElementSibling.style.display=\\'block\\'"><span class="tree-sprite" role="img" aria-label="'+esc(p.name)+'" style="--sprite-x:'+x+'%;--sprite-y:'+y+'%"></span></span>';
+  return '<span class="tree-art-wrap"><img class="tree-png-art" src="./assets/trees/'+file+'.png" alt="'+esc(p.name)+'"><span class="tree-sprite" role="img" aria-label="'+esc(p.name)+'" style="--sprite-x:'+x+'%;--sprite-y:'+y+'%"></span></span>';
  }
  const leaves='<svg class="plant-vector" viewBox="0 0 100 110" role="img" aria-label="'+esc(n)+'" xmlns="http://www.w3.org/2000/svg"><path d="M50 95 C49 70 48 42 50 18" stroke="#3e8051" stroke-width="4" fill="none"/><path d="M50 72 C15 73 15 44 29 38 C42 38 49 53 50 72Z M50 59 C81 60 86 34 70 27 C57 28 51 43 50 59Z M50 44 C28 41 30 17 43 14 C52 17 54 31 50 44Z" fill="#5f9b65"/></svg>';
  return p.type==='tree'?'<span class="tree-sprite tree-sprite-fallback" role="img" aria-label="درخت"></span>':leaves;
@@ -99,6 +99,7 @@ async function schedulePlant(p){
 function hash(s){let h=0;for(let i=0;i<s.length;i++)h=((h<<5)-h)+s.charCodeAt(i)|0;return Math.abs(h)||1}
 async function rescheduleReminders(){if(!data.reminders)return;for(const p of data.plants){if(p.watering?.active)await schedulePlant(p)}}
 function bind(){
+ document.querySelectorAll('.tree-png-art').forEach(im=>im.onerror=()=>{im.style.display='none';if(im.nextElementSibling)im.nextElementSibling.style.display='block'});
  document.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{section=b.dataset.sec;selected=null;render()});
  document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(b.dataset.act));
  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{selected=b.dataset.open;render()});
