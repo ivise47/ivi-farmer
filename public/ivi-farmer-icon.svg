@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="42%" r="72%"><stop offset="0" stop-color="#176b3b"/><stop offset=".48" stop-color="#064a29"/><stop offset="1" stop-color="#092b1d"/></radialGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#dce0e5"/><stop offset=".72" stop-color="#aeb5bf"/><stop offset="1" stop-color="#f8f9fa"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<ellipse cx="256" cy="265" rx="172" ry="155" fill="#35a95a" opacity=".14" filter="url(#shadow)"/>
+<g fill="url(#silver)" stroke="#dce3e5" stroke-width="1.2" stroke-linejoin="round">
+ <path d="M92 151 Q92 132 111 132 H132 V361 Q132 380 113 380 H92Z"/>
+ <path d="M144 132 H190 Q203 132 211 147 L256 222 L301 147 Q309 132 323 132 H368 L284 345 Q275 366 256 366 Q237 366 228 345Z"/>
+ <path d="M380 132 H401 Q420 132 420 151 V361 Q420 380 401 380 H380Z"/>
+</g>
+</svg>
