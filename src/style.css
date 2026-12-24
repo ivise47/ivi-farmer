@@ -252,3 +252,97 @@
 .repo-link:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 
 .download-status{display:block;margin:0 2px 12px;padding:8px 11px;border-radius:10px;background:var(--soft);color:var(--green);font-size:10px;line-height:1.9;word-spacing:.08em}
+
+
+/* IVI Farmer — accessible option lists for light and dark themes */
+:root{
+  --option-bg:#edf5eb;
+  --option-bg-alt:#e5f0e3;
+  --option-border:#c9ddc8;
+  --option-text:#173f29;
+  --option-active-bg:#d5ead3;
+  --option-active-border:#78ad7d;
+  --option-active-text:#174d2c;
+}
+:root[data-theme=dark]{
+  --option-bg:#22372a;
+  --option-bg-alt:#293f31;
+  --option-border:#405d48;
+  --option-text:#e7f2e8;
+  --option-active-bg:#34543b;
+  --option-active-border:#78b783;
+  --option-active-text:#f0fff1;
+}
+/* Dropdown and custom picker options */
+.picker-options{
+  gap:9px!important;
+  padding:10px!important;
+  background:var(--surface)!important;
+  border-color:var(--line)!important;
+}
+.picker-options:has(button:nth-child(5)),
+.picker-options:has(button:nth-child(6)){
+  column-gap:9px!important;
+  row-gap:9px!important;
+}
+.picker-options button,
+.picker-options button:nth-child(4n+2),
+.picker-options button:nth-child(4n+3),
+.picker-options button:nth-child(4n){
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:9px;
+  min-width:0;
+  min-height:44px;
+  margin:0;
+  padding:10px 12px;
+  border:1px solid var(--option-border);
+  border-radius:12px;
+  background:linear-gradient(140deg,var(--option-bg),var(--option-bg-alt));
+  color:var(--option-text);
+  font-size:12px;
+  font-weight:650;
+  line-height:1.9;
+  letter-spacing:normal;
+  word-spacing:.22em;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:right;
+}
+.picker-options button:hover,
+.picker-options button:focus-visible,
+.picker-options button:active{
+  background:var(--option-active-bg)!important;
+  border-color:var(--option-active-border)!important;
+  color:var(--option-active-text)!important;
+  outline:none;
+}
+/* Filter chips */
+.filter-pills .pill{
+  color:var(--text);
+  border-color:var(--option-border);
+  background:linear-gradient(145deg,var(--option-bg),var(--option-bg-alt));
+  font-weight:650;
+  word-spacing:.18em;
+}
+.filter-pills .pill.active{
+  background:var(--option-active-bg)!important;
+  border:1px solid var(--option-active-border)!important;
+  color:var(--option-active-text)!important;
+  font-weight:800;
+}
+/* Task / note type selector */
+.task-kind-option{
+  color:var(--text);
+  border:1px solid var(--option-border);
+  background:linear-gradient(145deg,var(--option-bg),var(--surface))!important;
+}
+.task-kind-option strong{color:var(--text)}
+.task-kind-option small{color:var(--muted);font-weight:600}
+.task-kind-option.active{
+  background:linear-gradient(145deg,var(--option-active-bg),var(--surface))!important;
+  border-color:var(--option-active-border)!important;
+}
+.task-kind-option.active strong,
+.task-kind-option.active small{color:var(--option-active-text)}
