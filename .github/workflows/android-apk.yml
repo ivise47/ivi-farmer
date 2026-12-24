@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir -p public/assets/trees
           unzip -o "ivi-farmer-tree-png-transparent (1).zip" -d /tmp/ivi-tree-png
-          find /tmp/ivi-tree-png -type f -iname '*.png' -exec cp {} public/assets/trees/ \\;
+          find /tmp/ivi-tree-png -type f -iname '*.png' -exec cp {} public/assets/trees/ \;
           count=$(find public/assets/trees -maxdepth 1 -type f -iname '*.png' | wc -l)
           echo "Extracted $count tree PNG files"
           test "$count" -eq 20
@@ -82,8 +82,8 @@ jobs:
           p = Path("android/app/src/main/java/com/ivi/farmer/MainActivity.java")
           s = p.read_text()
           if "DownloadsPlugin" not in s:
-              s = s.replace("import com.getcapacitor.BridgeActivity;", "import android.os.Bundle;\\nimport com.getcapacitor.BridgeActivity;")
-              s = s.replace("public class MainActivity extends BridgeActivity {", "public class MainActivity extends BridgeActivity {\\n    @Override\\n    public void onCreate(Bundle savedInstanceState) {\\n        registerPlugin(DownloadsPlugin.class);\\n        super.onCreate(savedInstanceState);\\n    }")
+              s = s.replace("import com.getcapacitor.BridgeActivity;", "import android.os.Bundle;\nimport com.getcapacitor.BridgeActivity;")
+              s = s.replace("public class MainActivity extends BridgeActivity {", "public class MainActivity extends BridgeActivity {\n    @Override\n    public void onCreate(Bundle savedInstanceState) {\n        registerPlugin(DownloadsPlugin.class);\n        super.onCreate(savedInstanceState);\n    }")
               p.write_text(s)
           PY
 
@@ -108,7 +108,7 @@ jobs:
           s = p.read_text()
           if "signingConfigs {" in s:
               raise SystemExit("Unexpected existing signingConfigs block; refusing to overwrite it.")
-          android_match = re.search(r'android\\s*\\{', s)
+          android_match = re.search(r'android\s*\{', s)
           if not android_match:
               raise SystemExit("Could not locate android { block in app/build.gradle")
           signing = '''
@@ -122,11 +122,11 @@ jobs:
               }
           '''
           s = s[:android_match.end()] + signing + s[android_match.end():]
-          s, count = re.subn(r'(buildTypes\\s*\\{\\s*release\\s*\\{)', r'\\1\\n            signingConfig signingConfigs.release', s, count=1)
+          s, count = re.subn(r'(buildTypes\s*\{\s*release\s*\{)', r'\1\n            signingConfig signingConfigs.release', s, count=1)
           if count != 1:
               raise SystemExit("Could not locate release buildType to attach signing configuration.")
-          s, code_count = re.subn(r'versionCode\\s+\\d+', 'versionCode 6', s, count=1)
-          s, name_count = re.subn(r'versionName\\s+["\\'][^"\\']+["\\']', 'versionName "1.2.4"', s, count=1)
+          s, code_count = re.subn(r'versionCode\s+\d+', 'versionCode 6', s, count=1)
+          s, name_count = re.subn(r'versionName\s+["\'][^"\']+["\']', 'versionName "1.2.4"', s, count=1)
           if code_count != 1 or name_count != 1:
               raise SystemExit("Could not update Android versionCode/versionName.")
           p.write_text(s)
