@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#285b43"/><stop offset=".55" stop-color="#1b4634"/><stop offset="1" stop-color="#123426"/></radialGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#dce0e5"/><stop offset=".75" stop-color="#adb4bd"/><stop offset="1" stop-color="#f7f8fa"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a2d49a"/><stop offset="1" stop-color="#83bf7c"/></linearGradient>
+</defs>
+<rect width="1600" height="560" fill="url(#bg)"/>
+<g transform="translate(405 140) scale(.78)" fill="url(#silver)" stroke="#e1e5e8" stroke-width="1.2" stroke-linejoin="round">
+ <path d="M0 0 Q0 -20 20 -20 H40 V190 Q40 210 20 210 H0Z"/>
+ <path d="M58 -20 H104 Q118 -20 126 -5 L172 72 L218 -5 Q226 -20 240 -20 H286 L200 194 Q191 215 172 215 Q153 215 144 194Z"/>
+ <path d="M298 -20 H318 Q338 -20 338 0 V190 Q338 210 318 210 H298Z"/>
+</g>
+<text x="690" y="305" font-family="Arial, Helvetica, sans-serif" font-size="168" font-weight="500" fill="url(#green)" letter-spacing="-5">farmer</text>
+</svg>
