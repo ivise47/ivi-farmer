@@ -134,6 +134,10 @@ jobs:
           PY
 
       - name: Build signed release APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleRelease
 
@@ -141,8 +145,9 @@ jobs:
         run: |
           APK="android/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
-          jarsigner -verify -verbose -certs "$APK" >/tmp/signature-check.txt
-          grep -q "jar verified" /tmp/signature-check.txt
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
           echo "Release APK signature verified."
 
       - name: Upload signed release APK
