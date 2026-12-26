@@ -346,3 +346,58 @@
 }
 .task-kind-option.active strong,
 .task-kind-option.active small{color:var(--option-active-text)}
+
+
+/* IVI Farmer: compact square history cards and accessible gallery viewer */
+:root{--font-scale:1}
+.history-count{margin:0 2px 12px;color:var(--muted);font-size:calc(11px * var(--font-scale));}
+.history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.history-card{display:flex;min-width:0;min-height:148px;flex-direction:column;align-items:stretch;gap:6px;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-align:right;box-shadow:var(--shadow);overflow:hidden}
+.history-card-icon{display:grid;place-items:center;width:100%;aspect-ratio:1.55;border-radius:11px;background:var(--soft);font-size:25px;overflow:hidden}
+.history-card-icon img{width:100%;height:100%;object-fit:cover}
+.history-card strong{font-size:calc(12px * var(--font-scale));line-height:1.8;overflow-wrap:anywhere}
+.history-card small{font-size:calc(10px * var(--font-scale));line-height:1.7;color:var(--muted)}
+.history-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0;color:var(--muted);font-size:calc(10px * var(--font-scale));line-height:1.8}
+.photo-viewer{position:fixed;z-index:40;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,17,10,.88);backdrop-filter:blur(8px)}
+.photo-viewer-panel{position:relative;width:min(100%,560px);max-height:90dvh;display:flex;flex-direction:column;gap:12px;padding:13px;border:1px solid rgba(255,255,255,.15);border-radius:20px;background:var(--surface);overflow:auto}
+.photo-viewer-panel>.close-button{align-self:flex-end;flex:none}
+.photo-viewer-panel>img{display:block;width:100%;max-height:58dvh;object-fit:contain;border-radius:13px;background:#0c160f}
+.photo-viewer-caption{display:flex;flex-direction:column;gap:4px;padding:2px 4px}
+.photo-viewer-caption strong{font-size:14px}
+.photo-viewer-caption small,.photo-viewer-caption p{margin:0;color:var(--muted);font-size:11px;line-height:1.9}
+.photo-viewer-actions{display:flex;justify-content:space-between;gap:10px}
+.photo-viewer-actions button{flex:1}
+.font-setting{gap:10px}
+.font-setting input[type=range]{width:min(42%,150px);accent-color:var(--green)}
+.font-value{min-width:42px;text-align:left;font-size:11px}
+.tree-fallback-vector{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 5px 7px rgba(27,65,35,.10))}
+.plant-art .tree-fallback-vector{padding:5px}
+.detail-plant-art .tree-fallback-vector{padding:2px}
+.history-card:active{transform:scale(.985)}
+@media(max-width:350px){.history-grid{gap:7px}.history-card{min-height:132px;padding:8px}.photo-viewer{padding:10px}}
+
+
+/* Apply the selected text scale consistently to list and card content */
+.plant-card strong,.plant-card>span,.plant-card>small,
+.supply-card strong,.supply-card>span,.supply-card p,
+.detail-tile strong,.detail-tile small,
+.log-item strong,.log-item small,.log-item p,
+.setting-button,.setting-row strong,.setting-row small,
+.picker-trigger,.picker-options button,
+.task-card strong,.task-card small,.task-card p,
+.page-heading h1,.section-subhead h2{
+ font-size:calc(1em * var(--font-scale,1));
+}
+.tree-fallback-vector{display:none}
+
+.plant-card strong,.supply-card strong{font-size:calc(13px * var(--font-scale,1))}
+.plant-card>span,.plant-card>small,.supply-card>span,.supply-card p{font-size:calc(10px * var(--font-scale,1))}
+.detail-tile strong,.log-item strong,.task-card strong,.setting-row strong{font-size:calc(12px * var(--font-scale,1))}
+.detail-tile small,.log-item small,.log-item p,.task-card small,.task-card p,.setting-row small{font-size:calc(10px * var(--font-scale,1))}
+.setting-button,.picker-trigger,.picker-options button{font-size:calc(12px * var(--font-scale,1))}
+.page-heading h1{font-size:calc(21px * var(--font-scale,1))}
+.section-subhead h2{font-size:calc(14px * var(--font-scale,1))}
+
+.history-card{aspect-ratio:1/1;min-height:0;justify-content:flex-start}
+.field-area textarea{width:88px;height:76px;min-height:76px;align-self:center;text-align:center;transition:width .18s,min-height .18s,height .18s}
+.field-area textarea:focus{width:100%;height:118px;min-height:118px;align-self:stretch;text-align:right}
