@@ -1,6 +1,7 @@
 import './style.css';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Capacitor, registerPlugin } from '@capacitor/core';
+import { App } from '@capacitor/app';
 const Downloads = registerPlugin('Downloads');
 
 const KEY='ivi-farmer-data-v2';
@@ -118,9 +119,9 @@ function bind(){
  document.querySelectorAll('.tree-png-art').forEach(im=>im.onerror=()=>{im.style.display='none';if(im.nextElementSibling)im.nextElementSibling.style.display='block'});
  document.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{section=b.dataset.sec;selected=null;render()});
  document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(b.dataset.act));
- document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{selected=b.dataset.open;panel=null;history.pushState({ivi:true},'',location.pathname+'#plant');render()});
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{selected=b.dataset.open;render()});
  
- document.querySelectorAll('[data-photo-index]').forEach(b=>b.onclick=()=>{photoViewer=Number(b.dataset.photoIndex);history.pushState({ivi:true},'',location.pathname+'#photo-view');render()});
+ document.querySelectorAll('[data-photo-index]').forEach(b=>b.onclick=()=>{photoViewer=Number(b.dataset.photoIndex);render()});
  document.querySelectorAll('[data-viewer-close]').forEach(b=>b.onclick=e=>{if(e.target.classList.contains('photo-viewer')||e.target.classList.contains('close-button')){photoViewer=null;history.back();render()}});
  document.querySelectorAll('[data-photo-prev]').forEach(b=>b.onclick=()=>{const p=data.plants.find(x=>x.id===selected);if(p?.photos?.length){photoViewer=(photoViewer+p.photos.length-1)%p.photos.length;render()}});
  document.querySelectorAll('[data-photo-next]').forEach(b=>b.onclick=()=>{const p=data.plants.find(x=>x.id===selected);if(p?.photos?.length){photoViewer=(photoViewer+1)%p.photos.length;render()}});
@@ -139,7 +140,7 @@ function bind(){
 async function act(a){
  const p=data.plants.find(x=>x.id===selected);
  if(a==='theme'){data.theme=data.theme==='light'?'dark':'light'}
- if(a==='back'){selected=null;history.back()}
+ if(a==='back'){selected=null;render()}
  
  
  if(a==='plant-add')open('افزودن گیاه یا درخت',`<div class="form-intro"><span class="form-intro-icon">🌱</span><div><strong>پرونده تازه بساز</strong><small>اطلاعات اصلی را وارد کن؛ بقیه را هر زمان خواستی تکمیل کن.</small></div></div>`+field('نام گیاه یا گونه','name','text','placeholder="مثلاً سیب، پتوس، رز…" required')+`<div class="form-pair">`+selectField('نوع','type',[['plant','🌿 گیاه خانگی'],['tree','🌳 درخت باغی']])+selectField('مکان','location',data.locations.map(x=>[x,'📍 '+x]))+`</div><div class="form-pair">`+field('سن (سال)','age','number','min="0" placeholder="اختیاری"')+field('تاریخ کاشت یا خرید','planted','date')+`</div><div class="form-section-label">جزئیات بیشتر <small>اختیاری</small></div>`+area('توضیحات تکمیلی','description')+`<div class="upload-panel"><span>📷</span><div><b>تصویر گیاه یا درخت</b><small>از دوربین یا گالری انتخاب کن</small></div></div>`+field('انتخاب تصویر','image','file','accept="image/*"'),'ثبت پرونده',f=>{const file=f.get('image');const add=image=>{data.plants.push({id:uid(),name:f.get('name'),type:f.get('type'),location:f.get('location'),age:f.get('age'),planted:f.get('planted'),description:f.get('description'),image,logs:[],photos:[],issues:[],harvests:[],uses:[]})};if(file?.size){readImage(file,add)}else add('')});
@@ -164,7 +165,9 @@ async function act(a){
  save();render();
 rescheduleReminders();
 }
-window.addEventListener('popstate',()=>{const wasNested=photoViewer!==null||!!modal||!!panel||!!selected||section!=='plants';if(photoViewer!==null){photoViewer=null}else if(modal){modal=null}else if(panel){panel=null}else if(selected){selected=null}else{section='plants';selected=null}render();if(wasNested)history.pushState({ivi:true},'',location.pathname+'#app')});
+function handleAppBack(){if(photoViewer!==null){photoViewer=null;render();return}if(modal){modal=null;render();return}if(selected){selected=null;render();return}if(section!=='plants'){section='plants';render();return}/* At the home screen, consume Back instead of closing the app. */}
+App.addListener('backButton',()=>handleAppBack()).catch(()=>{});
+window.addEventListener('popstate',()=>{handleAppBack();history.pushState({ivi:true},'',location.pathname+'#app')});
 history.replaceState({ivi:true},'',location.pathname+'#app');history.pushState({ivi:true},'',location.pathname+'#app');
 function readImage(file,cb){if(!file)return; const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82));save();render()};im.src=r.result};r.readAsDataURL(file)}
 document.addEventListener('click',e=>{const u=e.target.closest('[data-unarchive]');if(u){const p=data.archivedPlants.find(x=>x.id===u.dataset.unarchive);if(p){p.archived=false;data.plants.push(p);data.archivedPlants=data.archivedPlants.filter(x=>x.id!==p.id);save();render()}}});
