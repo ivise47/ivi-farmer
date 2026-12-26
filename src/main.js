@@ -1,12 +1,11 @@
 import './style.css';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Capacitor, registerPlugin } from '@capacitor/core';
-import { App } from '@capacitor/app';
 const Downloads = registerPlugin('Downloads');
 
 const KEY='ivi-farmer-data-v2';
 const base={plants:[],supplies:[],tasks:[],locations:['خانه','باغ'],theme:'light',archivedPlants:[],reminders:true,fontScale:1};
-let data=load(), section='plants', selected=null, modal=null, filter='all', photoViewer=null;
+let data=load(), section='plants', selected=null, modal=null, filter='all', panel=null, photoViewer=null;
 let backupNotice='', csvNotice='';
 function load(){try{const old=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('ivi-farmer-data-v1')||'{}');return {...base,...old,plants:(old.plants||[]).map(p=>({...p,logs:p.logs||[],photos:p.photos||[],issues:p.issues||[],harvests:p.harvests||[],uses:p.uses||[]}))}}catch{return structuredClone(base)}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data))}
@@ -58,34 +57,41 @@ function plantsPage(){
 }
 function plantNumber(p){const group=data.plants.filter(x=>!x.archived&&x.name.trim()===p.name.trim()&&x.type===p.type&&x.location===p.location);return group.length>1?group.findIndex(x=>x.id===p.id)+1:null}
 function nextWater(p){if(!p.watering?.active)return 'خاموش';const w=p.watering;const start=new Date((w.next||w.startDate||today())+'T12:00:00');return faDate(start.toISOString().slice(0,10))}
-function historyBlock(title,items,action,addLabel,photo=false){
- const cards=items.length?'<div class="inline-history-grid">'+items.map((x,i)=>photo?'<button class="inline-history-photo" data-photo-index="'+i+'"><img src="'+x.data+'" alt="عکس درخت"><small>'+faDate(x.date)+'</small></button>':'<article class="inline-history-card"><strong>'+esc(x.title||x.kind||x.name||'ثبت‌شده')+'</strong><small>'+esc(x.meta||faDate(x.date))+'</small>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</article>').join('')+'</div>':'<div class="quiet-empty compact-empty">هنوز موردی ثبت نشده است.</div>';
- return '<section class="inline-history-section"><div class="inline-history-head"><h2>'+title+'</h2><button class="history-add-button" data-act="'+action+'">＋ '+addLabel+'</button></div>'+cards+'</section>';
-}
 function plantPage(){
- const p=data.plants.find(x=>x.id===selected);if(!p){selected=null;return plantsPage()}
- const logs=[...(p.logs||[])].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- const linked=(p.uses||[]).map(u=>{const s=data.supplies.find(x=>x.id===u.supplyId);return {...u,name:s?.name||u.name||'محصول حذف‌شده',kind:s?.kind||u.kind||'fertilizer'}});
- const wateringLogs=logs.filter(x=>String(x.kind||'').includes('آبیاری'));
- const activityLogs=logs.filter(x=>!String(x.kind||'').includes('آبیاری'));
- const issues=(p.issues||[]).map(x=>({...x,title:x.title,meta:faDate(x.date)}));
- const uses=linked.map(x=>({...x,title:x.name,meta:'مصرف: '+faDate(x.date)+' · نوبت بعدی: '+faDate(x.next)}));
- const harvests=(p.harvests||[]).map(x=>({...x,title:(x.amount||'')+' '+(x.unit||''),meta:faDate(x.date)+' · '+(x.quality||'')}));
- const notes=data.tasks.filter(x=>x.plantId===p.id&&x.kind==='note').map(x=>({...x,title:x.title,meta:faDate(x.date)}));
- return '<button class="back-button" data-act="back">← بازگشت</button><div class="detail-hero"><div class="detail-plant-art">'+img(p)+'</div><div><span class="eyebrow">'+(p.type==='tree'?'درخت باغی':'گیاه خانگی')+'</span><h1>'+esc(p.name)+(plantNumber(p)?' <small class="item-number">شماره '+plantNumber(p)+'</small>':'')+'</h1><p>'+esc(p.location)+' · '+(p.age?esc(p.age)+' ساله':'سن ثبت نشده')+'</p><small>'+(p.planted?'تاریخ کاشت/خرید: '+faDate(p.planted):'')+'</small></div></div>'+
- '<div class="detail-grid"><button class="detail-tile" data-act="watering">💧<strong>آبیاری</strong><small>'+(p.watering?.active?'هر '+p.watering.days+' روز':'تنظیم نشده')+'</small></button><button class="detail-tile" data-act="water-done">✓<strong>آبیاری شد</strong><small>ثبت با یک لمس</small></button><button class="detail-tile" data-act="use-supply">🧴<strong>افزودن کود/سم</strong><small>'+linked.length+' مورد ثبت‌شده</small></button><button class="detail-tile" data-act="log">＋<strong>ثبت فعالیت</strong><small>هرس، خاک و...</small></button><button class="detail-tile" data-act="photo">📷<strong>عکس رشد</strong><small>'+(p.photos||[]).length+' تصویر</small></button><button class="detail-tile" data-act="issue">🩺<strong>آفت و مشکل</strong><small>'+(p.issues||[]).length+' مورد</small></button><button class="detail-tile" data-act="harvest">🧺<strong>برداشت محصول</strong><small>'+(p.harvests||[]).length+' ثبت</small></button><button class="detail-tile" data-act="plant-note">📝<strong>یادداشت</strong><small>مرتبط با این گیاه</small></button></div>'+
- (p.description?'<div class="info-card"><b>توضیحات</b><p>'+esc(p.description)+'</p></div>':'')+
- (p.watering?'<div class="info-card compact-watering"><b>برنامه آبیاری</b><p>'+(p.watering.active?'هر '+p.watering.days+' روز · ساعت '+esc(p.watering.time||'08:00'):'آبیاری متوقف است')+' · '+(p.watering.next?'نوبت بعدی: '+faDate(p.watering.next):'')+'</p><button class="soft-button" data-act="watering-stop">'+(p.watering.active?'توقف آبیاری':'فعال‌سازی آبیاری')+'</button></div>':'')+
- historyBlock('تاریخچه آبیاری',wateringLogs,'log','ثبت')+
- historyBlock('تاریخچه کود و سم',uses,'use-supply','افزودن')+
- historyBlock('گالری عکس درخت',p.photos||[],'photo','افزودن عکس',true)+
- historyBlock('تاریخچه آفات و مشکلات',issues,'issue','افزودن')+
- (p.type==='tree'?historyBlock('تاریخچه برداشت محصول',harvests,'harvest','ثبت برداشت'):'')+
- historyBlock('تاریخچه فعالیت‌ها',activityLogs,'log','ثبت فعالیت')+
- historyBlock('یادداشت‌های این گیاه',notes,'plant-note','افزودن یادداشت')+
- '<button class="danger-button" data-act="archive-plant">انتقال به بایگانی</button>';
+ const p=data.plants.find(x=>x.id===selected);if(!p){selected=null;panel=null;return plantsPage()}
+ const linked=(p.uses||[]).map(u=>{const x=data.supplies.find(s=>s.id===u.supplyId);return x?{...u,name:x.name,kind:x.kind}:u});
+ return `<button class="back-button" data-act="back">← بازگشت</button><div class="detail-hero"><div class="detail-plant-art">${img(p)}</div><div><span class="eyebrow">${p.type==='tree'?'درخت باغی':'گیاه خانگی'}</span><h1>${esc(p.name)}${plantNumber(p)?` <small class="item-number">شماره ${plantNumber(p)}</small>`:''}</h1><p>${esc(p.location)} · ${p.age?esc(p.age)+' ساله':'سن ثبت نشده'}</p><small>${p.planted?'تاریخ کاشت/خرید: '+faDate(p.planted):''}</small></div></div>
+ <div class="detail-grid">
+ <button class="detail-tile" data-panel="watering">💧<strong>آبیاری</strong><small>${p.watering?.active?'هر '+p.watering.days+' روز':'تنظیم نشده'}</small></button>
+ <button class="detail-tile" data-act="water-done">✓<strong>آبیاری شد</strong><small>ثبت با یک لمس</small></button>
+ <button class="detail-tile" data-panel="use-supply">🧴<strong>افزودن کود/سم</strong><small>${linked.length} مورد ثبت‌شده</small></button>
+ <button class="detail-tile" data-panel="log">＋<strong>ثبت فعالیت</strong><small>هرس، خاک و...</small></button>
+ <button class="detail-tile" data-panel="photo">📷<strong>عکس رشد</strong><small>${(p.photos||[]).length} تصویر</small></button>
+ <button class="detail-tile" data-panel="issue">🩺<strong>آفت و مشکل</strong><small>${(p.issues||[]).length} مورد</small></button>
+ <button class="detail-tile" data-panel="harvest">🧺<strong>برداشت محصول</strong><small>${(p.harvests||[]).length} ثبت</small></button>
+ <button class="detail-tile" data-panel="plant-note">📝<strong>یادداشت</strong><small>مرتبط با این گیاه</small></button>
+ </div>
+ ${p.description?`<div class="info-card"><b>توضیحات</b><p>${esc(p.description)}</p></div>`:''}
+ ${p.watering?`<div class="info-card"><b>برنامه آبیاری</b><p>${p.watering.active?'هر '+p.watering.days+' روز · ساعت '+esc(p.watering.time||'08:00'):'آبیاری متوقف است'} · ${p.watering.next?'نوبت بعدی: '+faDate(p.watering.next):''}</p><button class="soft-button" data-act="watering-stop">${p.watering.active?'توقف آبیاری':'فعال‌سازی آبیاری'}</button></div>`:''}
+ ${panel?plantPanelPage(p):''}
+ <button class="danger-button" data-act="archive-plant">انتقال به بایگانی</button>`;
 }
-function photoViewerView(){const p=data.plants.find(x=>x.id===selected),x=p?.photos?.[photoViewer];if(!x)return '';return '<div class="photo-viewer" data-viewer-close><img class="photo-fullscreen-image" src="'+x.data+'" alt="عکس درخت"><div class="photo-viewer-caption"><div class="photo-caption-top"><strong>عکس '+(photoViewer+1)+'</strong><small>'+faDate(x.date)+'</small><button type="button" class="close-button" data-viewer-close>×</button></div><p>'+esc(x.note||'توضیحی برای این عکس ثبت نشده است.')+'</p><div class="photo-viewer-actions"><button type="button" class="soft-button" data-photo-prev>عکس قبلی</button><button type="button" class="soft-button" data-photo-next>عکس بعدی</button></div></div></div>'}
+function panelTitle(k){return ({'watering':'آبیاری','use-supply':'کودها و سموم','log':'فعالیت‌ها','photo':'گالری عکس درخت','issue':'آفات و مشکلات','harvest':'برداشت محصول','plant-note':'یادداشت‌های گیاه'})[k]||'تاریخچه'} 
+function plantPanelPage(p){
+ const linked=(p.uses||[]).map(u=>{const x=data.supplies.find(s=>s.id===u.supplyId);return {...u,name:x?.name||u.name||'محصول حذف‌شده',kind:x?.kind||u.kind||'fertilizer'}});
+ let items=[];
+ if(panel==='use-supply')items=linked.map(x=>({icon:x.kind==='pesticide'?'🧴':'🌱',title:x.name,meta:'مصرف: '+faDate(x.date)+' · نوبت بعدی: '+faDate(x.next),note:x.note}));
+ if(panel==='issue')items=(p.issues||[]).map(x=>({icon:'⚠️',title:x.title,meta:faDate(x.date),note:x.note,image:x.image}));
+ if(panel==='log')items=(p.logs||[]).map(x=>({icon:'•',title:x.kind,meta:faDate(x.date),note:x.note}));
+ if(panel==='photo')items=(p.photos||[]).map((x,i)=>({icon:'📷',title:'عکس '+(i+1),meta:faDate(x.date),note:x.note,image:x.data,photoIndex:i}));
+ if(panel==='harvest')items=(p.harvests||[]).map(x=>({icon:'🧺',title:(x.amount||'')+' '+(x.unit||''),meta:faDate(x.date)+' · '+(x.quality||''),note:x.note}));
+ if(panel==='plant-note')items=data.tasks.filter(x=>x.plantId===p.id&&x.kind==='note').map(x=>({icon:'📝',title:x.title,meta:faDate(x.date),note:x.note}));
+ if(panel==='watering')items=(p.logs||[]).filter(x=>String(x.kind||'').includes('آبیاری')).map(x=>({icon:'💧',title:x.kind,meta:faDate(x.date),note:x.note}));
+ const addLabel=panel==='photo'?'افزودن عکس':panel==='issue'?'افزودن آفت':panel==='use-supply'?'افزودن کود یا سم':panel==='harvest'?'ثبت برداشت':panel==='plant-note'?'افزودن یادداشت':panel==='watering'?'تنظیم آبیاری':'افزودن فعالیت';
+ const cards=items.length?'<div class="history-sheet-grid">'+items.map(x=>'<article class="history-sheet-card"><span class="history-sheet-icon">'+(x.image?'<img src="'+x.image+'" alt="">':esc(x.icon))+'</span><div class="history-sheet-card-copy"><strong>'+esc(x.title)+'</strong><small>'+esc(x.meta)+'</small>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div>'+(x.photoIndex!==undefined?'<button type="button" class="history-photo-open" data-photo-index="'+x.photoIndex+'">مشاهده عکس</button>':'')+'</article>').join('')+'</div>':'<div class="history-sheet-empty"><span>🌿</span><strong>هنوز سابقه‌ای ثبت نشده</strong><small>بعد از اولین ثبت، سوابق این بخش اینجا نمایش داده می‌شوند.</small></div>';
+ return '<div class="history-sheet-backdrop" data-panel-close><section class="history-sheet" role="dialog" aria-modal="true" aria-label="'+panelTitle(panel)+'"><div class="history-sheet-handle"></div><header class="history-sheet-header"><div><small>'+esc(p.name)+'</small><h2>'+panelTitle(panel)+'</h2></div><button type="button" class="close-button" data-act="panel-back">×</button></header><div class="history-sheet-count">'+items.length+' سابقه ثبت‌شده</div><div class="history-sheet-scroll">'+cards+'</div><footer class="history-sheet-footer"><button type="button" class="primary-button" data-act="panel-add">＋ '+addLabel+'</button></footer></section></div>';
+}
+function photoViewerView(){const p=data.plants.find(x=>x.id===selected),x=p?.photos?.[photoViewer];if(!x)return '';return '<div class="photo-viewer" data-viewer-close><div class="photo-viewer-panel"><button type="button" class="close-button" data-viewer-close>×</button><img src="'+x.data+'" alt="عکس درخت"><div class="photo-viewer-caption"><strong>عکس '+(photoViewer+1)+'</strong><small>'+faDate(x.date)+'</small><p>'+esc(x.note||'توضیحی برای این عکس ثبت نشده است.')+'</p></div><div class="photo-viewer-actions"><button type="button" class="soft-button" data-photo-prev>عکس قبلی</button><button type="button" class="soft-button" data-photo-next>عکس بعدی</button></div></div></div>'}
 function suppliesPage(){
  const list=data.supplies.filter(s=>filter==='all'||s.kind===filter);
  return heading('کتابخانه مراقبت','کودها و سموم','<button class="primary-button" data-act="supply-add">＋ افزودن</button>')+`<div class="filter-pills"><button class="pill ${filter==='all'?'active':''}" data-filter="all">همه</button><button class="pill ${filter==='fertilizer'?'active':''}" data-filter="fertilizer">کود و مکمل</button><button class="pill ${filter==='pesticide'?'active':''}" data-filter="pesticide">سموم</button></div>`+(list.length?`<div class="card-grid">${list.map(s=>`<article class="supply-card"><div class="supply-art ${s.kind==='pesticide'?'pesticide-art':'fertilizer-art'}"><span>${s.kind==='pesticide'?'🧴':'🧪'}</span><small>${s.kind==='pesticide'?'سم':'کود و مکمل'}</small></div><strong>${esc(s.name)}</strong><span>${s.kind==='pesticide'?'سم':'کود و مکمل'}</span><p>${esc(s.description)}</p><button class="soft-button" data-supply-del="${s.id}">حذف از فهرست</button></article>`).join('')}</div>`:'<div class="quiet-empty">موردی در این دسته ثبت نشده است.</div>');
@@ -119,10 +125,11 @@ function bind(){
  document.querySelectorAll('.tree-png-art').forEach(im=>im.onerror=()=>{im.style.display='none';if(im.nextElementSibling)im.nextElementSibling.style.display='block'});
  document.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{section=b.dataset.sec;selected=null;render()});
  document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(b.dataset.act));
- document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{selected=b.dataset.open;render()});
- 
- document.querySelectorAll('[data-photo-index]').forEach(b=>b.onclick=()=>{photoViewer=Number(b.dataset.photoIndex);render()});
- document.querySelectorAll('[data-viewer-close]').forEach(b=>b.onclick=e=>{if(e.target.classList.contains('photo-viewer')||e.target.classList.contains('close-button')){photoViewer=null;render()}});
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{selected=b.dataset.open;panel=null;history.pushState({ivi:true},'',location.pathname+'#plant');render()});
+ document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>{panel=b.dataset.panel;history.pushState({ivi:true},'',location.pathname+'#'+panel);render()});
+ document.querySelectorAll('[data-panel-close]').forEach(b=>b.onclick=e=>{if(e.target===b)act('panel-back')});
+ document.querySelectorAll('[data-photo-index]').forEach(b=>b.onclick=()=>{photoViewer=Number(b.dataset.photoIndex);history.pushState({ivi:true},'',location.pathname+'#photo-view');render()});
+ document.querySelectorAll('[data-viewer-close]').forEach(b=>b.onclick=e=>{if(e.target.classList.contains('photo-viewer')||e.target.classList.contains('close-button')){photoViewer=null;history.back();render()}});
  document.querySelectorAll('[data-photo-prev]').forEach(b=>b.onclick=()=>{const p=data.plants.find(x=>x.id===selected);if(p?.photos?.length){photoViewer=(photoViewer+p.photos.length-1)%p.photos.length;render()}});
  document.querySelectorAll('[data-photo-next]').forEach(b=>b.onclick=()=>{const p=data.plants.find(x=>x.id===selected);if(p?.photos?.length){photoViewer=(photoViewer+1)%p.photos.length;render()}});
  document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
@@ -140,9 +147,9 @@ function bind(){
 async function act(a){
  const p=data.plants.find(x=>x.id===selected);
  if(a==='theme'){data.theme=data.theme==='light'?'dark':'light'}
- if(a==='back'){selected=null;render()}
- 
- 
+ if(a==='back'){selected=null;panel=null;history.back()}
+ if(a==='panel-back'){panel=null;history.back()}
+ if(a==='panel-add'){const action=panel; if(action==='watering')a='watering';else if(action==='photo')a='photo';else if(action==='issue')a='issue';else if(action==='use-supply')a='use-supply';else if(action==='harvest')a='harvest';else if(action==='plant-note')a='plant-note';else a='log'}
  if(a==='plant-add')open('افزودن گیاه یا درخت',`<div class="form-intro"><span class="form-intro-icon">🌱</span><div><strong>پرونده تازه بساز</strong><small>اطلاعات اصلی را وارد کن؛ بقیه را هر زمان خواستی تکمیل کن.</small></div></div>`+field('نام گیاه یا گونه','name','text','placeholder="مثلاً سیب، پتوس، رز…" required')+`<div class="form-pair">`+selectField('نوع','type',[['plant','🌿 گیاه خانگی'],['tree','🌳 درخت باغی']])+selectField('مکان','location',data.locations.map(x=>[x,'📍 '+x]))+`</div><div class="form-pair">`+field('سن (سال)','age','number','min="0" placeholder="اختیاری"')+field('تاریخ کاشت یا خرید','planted','date')+`</div><div class="form-section-label">جزئیات بیشتر <small>اختیاری</small></div>`+area('توضیحات تکمیلی','description')+`<div class="upload-panel"><span>📷</span><div><b>تصویر گیاه یا درخت</b><small>از دوربین یا گالری انتخاب کن</small></div></div>`+field('انتخاب تصویر','image','file','accept="image/*"'),'ثبت پرونده',f=>{const file=f.get('image');const add=image=>{data.plants.push({id:uid(),name:f.get('name'),type:f.get('type'),location:f.get('location'),age:f.get('age'),planted:f.get('planted'),description:f.get('description'),image,logs:[],photos:[],issues:[],harvests:[],uses:[]})};if(file?.size){readImage(file,add)}else add('')});
  if(a==='location-add')open('افزودن مکان',field('نام مکان','name'),'افزودن',f=>{const n=f.get('name').trim();if(n&&!data.locations.includes(n))data.locations.push(n)});
  if(a==='supply-add')open('افزودن کود یا سم',`<div class="form-intro"><span class="form-intro-icon">🧴</span><div><strong>ثبت محصول جدید</strong><small>کود، مکمل یا سم مورد استفاده‌ات را به کتابخانه اضافه کن.</small></div></div>`+field('نام محصول','name','text','placeholder="نام محصول را بنویس…" required')+`<div class="form-section-label">دسته‌بندی محصول</div><div class="form-pair">`+selectField('نوع محصول','kind',[['fertilizer','🌿 کود و مکمل'],['pesticide','🛡️ سم']])+`<div class="form-hint-card"><b>کتابخانه شخصی</b><small>محصولات اینجا ذخیره می‌شوند تا بعداً به گیاه یا درخت وصل شوند.</small></div></div>`+area('توضیحات و روش مصرف','description')+`<div class="upload-panel"><span>🖼️</span><div><b>تصویر بسته‌بندی</b><small>اختیاری؛ برای شناسایی سریع‌تر</small></div></div>`+field('انتخاب تصویر','image','file','accept="image/*"'),'ثبت محصول',f=>{const file=f.get('image');const add=image=>data.supplies.push({id:uid(),name:f.get('name'),kind:f.get('kind'),description:f.get('description'),image});if(file?.size)readImage(file,add);else add('')});
@@ -165,11 +172,9 @@ async function act(a){
  save();render();
 rescheduleReminders();
 }
-function handleAppBack(){if(photoViewer!==null){photoViewer=null;render();return}if(modal){modal=null;render();return}if(selected){selected=null;render();return}if(section!=='plants'){section='plants';render();return}/* At the home screen, consume Back instead of closing the app. */}
-App.addListener('backButton',()=>handleAppBack()).catch(()=>{});
-window.addEventListener('popstate',()=>{handleAppBack();history.pushState({ivi:true},'',location.pathname+'#app')});
+window.addEventListener('popstate',()=>{const wasNested=photoViewer!==null||!!modal||!!panel||!!selected||section!=='plants';if(photoViewer!==null){photoViewer=null}else if(modal){modal=null}else if(panel){panel=null}else if(selected){selected=null}else{section='plants';selected=null}render();if(wasNested)history.pushState({ivi:true},'',location.pathname+'#app')});
 history.replaceState({ivi:true},'',location.pathname+'#app');history.pushState({ivi:true},'',location.pathname+'#app');
-function readImage(file,cb){if(!file)return; const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,2400/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.9));save();render()};im.src=r.result};r.readAsDataURL(file)}
+function readImage(file,cb){if(!file)return; if(file.size>5000000){alert('حجم تصویر باید کمتر از ۵ مگابایت باشد.');return}const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82));save();render()};im.src=r.result};r.readAsDataURL(file)}
 document.addEventListener('click',e=>{const u=e.target.closest('[data-unarchive]');if(u){const p=data.archivedPlants.find(x=>x.id===u.dataset.unarchive);if(p){p.archived=false;data.plants.push(p);data.archivedPlants=data.archivedPlants.filter(x=>x.id!==p.id);save();render()}}});
 document.addEventListener('click',e=>{if(e.target.matches('[data-close]')){if(e.target.classList.contains('modal-backdrop')||e.target.classList.contains('close-button')){modal=null;render()}}});
 document.addEventListener('change',e=>{if(e.target.id==='restore-file'&&e.target.files[0]){const r=new FileReader();r.onload=()=>{try{data={...base,...JSON.parse(r.result)};save();render();alert('بازیابی انجام شد.')}catch{alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(e.target.files[0])}});
