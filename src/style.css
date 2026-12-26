@@ -375,3 +375,17 @@
 .detail-plant-art .tree-fallback-vector{padding:2px}
 .history-card:active{transform:scale(.985)}
 @media(max-width:350px){.history-grid{gap:7px}.history-card{min-height:132px;padding:8px}.photo-viewer{padding:10px}}
+
+
+/* Apply the selected text scale consistently to list and card content */
+.plant-card strong,.plant-card>span,.plant-card>small,
+.supply-card strong,.supply-card>span,.supply-card p,
+.detail-tile strong,.detail-tile small,
+.log-item strong,.log-item small,.log-item p,
+.setting-button,.setting-row strong,.setting-row small,
+.picker-trigger,.picker-options button,
+.task-card strong,.task-card small,.task-card p,
+.page-heading h1,.section-subhead h2{
+ font-size:calc(1em * var(--font-scale,1));
+}
+.tree-fallback-vector{display:none}
