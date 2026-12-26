@@ -122,7 +122,7 @@ function bind(){
  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{selected=b.dataset.open;render()});
  
  document.querySelectorAll('[data-photo-index]').forEach(b=>b.onclick=()=>{photoViewer=Number(b.dataset.photoIndex);render()});
- document.querySelectorAll('[data-viewer-close]').forEach(b=>b.onclick=e=>{if(e.target.classList.contains('photo-viewer')||e.target.classList.contains('close-button')){photoViewer=null;history.back();render()}});
+ document.querySelectorAll('[data-viewer-close]').forEach(b=>b.onclick=e=>{if(e.target.classList.contains('photo-viewer')||e.target.classList.contains('close-button')){photoViewer=null;render()}});
  document.querySelectorAll('[data-photo-prev]').forEach(b=>b.onclick=()=>{const p=data.plants.find(x=>x.id===selected);if(p?.photos?.length){photoViewer=(photoViewer+p.photos.length-1)%p.photos.length;render()}});
  document.querySelectorAll('[data-photo-next]').forEach(b=>b.onclick=()=>{const p=data.plants.find(x=>x.id===selected);if(p?.photos?.length){photoViewer=(photoViewer+1)%p.photos.length;render()}});
  document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
@@ -169,7 +169,7 @@ function handleAppBack(){if(photoViewer!==null){photoViewer=null;render();return
 App.addListener('backButton',()=>handleAppBack()).catch(()=>{});
 window.addEventListener('popstate',()=>{handleAppBack();history.pushState({ivi:true},'',location.pathname+'#app')});
 history.replaceState({ivi:true},'',location.pathname+'#app');history.pushState({ivi:true},'',location.pathname+'#app');
-function readImage(file,cb){if(!file)return; const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82));save();render()};im.src=r.result};r.readAsDataURL(file)}
+function readImage(file,cb){if(!file)return; const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,2400/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.9));save();render()};im.src=r.result};r.readAsDataURL(file)}
 document.addEventListener('click',e=>{const u=e.target.closest('[data-unarchive]');if(u){const p=data.archivedPlants.find(x=>x.id===u.dataset.unarchive);if(p){p.archived=false;data.plants.push(p);data.archivedPlants=data.archivedPlants.filter(x=>x.id!==p.id);save();render()}}});
 document.addEventListener('click',e=>{if(e.target.matches('[data-close]')){if(e.target.classList.contains('modal-backdrop')||e.target.classList.contains('close-button')){modal=null;render()}}});
 document.addEventListener('change',e=>{if(e.target.id==='restore-file'&&e.target.files[0]){const r=new FileReader();r.onload=()=>{try{data={...base,...JSON.parse(r.result)};save();render();alert('بازیابی انجام شد.')}catch{alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(e.target.files[0])}});
