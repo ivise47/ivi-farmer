@@ -176,7 +176,7 @@ async function act(a){
  save();render();
 rescheduleReminders();
 }
-window.addEventListener('popstate',()=>{if(photoViewer!==null){photoViewer=null}else if(modal){modal=null}else if(panel){panel=null}else if(selected){selected=null}else{section='plants';selected=null}render();history.pushState({ivi:true},'',location.pathname+'#app')});
+window.addEventListener('popstate',()=>{const wasNested=photoViewer!==null||!!modal||!!panel||!!selected||section!=='plants';if(photoViewer!==null){photoViewer=null}else if(modal){modal=null}else if(panel){panel=null}else if(selected){selected=null}else{section='plants';selected=null}render();if(wasNested)history.pushState({ivi:true},'',location.pathname+'#app')});
 history.replaceState({ivi:true},'',location.pathname+'#app');history.pushState({ivi:true},'',location.pathname+'#app');
 function readImage(file,cb){if(!file)return; if(file.size>5000000){alert('حجم تصویر باید کمتر از ۵ مگابایت باشد.');return}const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82));save();render()};im.src=r.result};r.readAsDataURL(file)}
 document.addEventListener('click',e=>{const u=e.target.closest('[data-unarchive]');if(u){const p=data.archivedPlants.find(x=>x.id===u.dataset.unarchive);if(p){p.archived=false;data.plants.push(p);data.archivedPlants=data.archivedPlants.filter(x=>x.id!==p.id);save();render()}}});
