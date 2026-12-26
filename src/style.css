@@ -453,3 +453,18 @@
 .photo-viewer-caption{flex:none!important;padding:9px 5px 5px!important;color:#fff!important}
 .photo-viewer-caption strong,.photo-viewer-caption small,.photo-viewer-caption p{color:#fff!important}
 .photo-viewer-actions{flex:none!important;padding-bottom:4px}
+
+
+/* Cleaner, readable history list inside each action sheet */
+.history-sheet-grid{display:flex!important;flex-direction:column!important;gap:8px!important}
+.history-sheet-card{display:flex;flex-direction:row;align-items:center;gap:11px;width:100%;min-height:76px;padding:9px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:right;color:var(--text);box-shadow:0 2px 9px rgba(20,50,30,.045)}
+.history-sheet-icon{flex:none;width:58px!important;height:58px!important;border-radius:11px!important}
+.history-sheet-card-copy{flex:1;min-width:0}
+.history-sheet-card-copy strong{font-size:11px;line-height:1.8}
+.history-sheet-card-copy small{font-size:9px}
+.history-sheet-card-copy p{display:block;max-height:3.6em;margin-top:3px;font-size:10px;line-height:1.8;overflow:hidden}
+.history-sheet-photo-card{cursor:pointer}
+.history-sheet-photo-card .history-sheet-icon{width:74px!important;height:74px!important}
+.history-sheet-photo-card .history-photo-open{flex:none;align-self:center;padding:7px 8px;border-radius:9px;background:var(--soft);color:var(--green);font-size:9px;white-space:nowrap}
+.history-sheet-photo-card:active{transform:scale(.99)}
+@media(max-width:360px){.history-sheet-photo-card{gap:7px;padding:7px}.history-sheet-photo-card .history-sheet-icon{width:62px!important;height:62px!important}.history-sheet-photo-card .history-photo-open{font-size:8px;padding:6px}}
