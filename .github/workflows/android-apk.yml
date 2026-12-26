@@ -138,8 +138,8 @@ jobs:
           s, count = re.subn(r'(buildTypes\s*\{\s*release\s*\{)', r'\1\n            signingConfig signingConfigs.release', s, count=1)
           if count != 1:
               raise SystemExit("Could not locate release buildType to attach signing configuration.")
-          s, code_count = re.subn(r'versionCode\s+\d+', 'versionCode 6', s, count=1)
-          s, name_count = re.subn(r'versionName\s+["\'][^"\']+["\']', 'versionName "1.2.4"', s, count=1)
+          s, code_count = re.subn(r'versionCode\s+\d+', 'versionCode 7', s, count=1)
+          s, name_count = re.subn(r'versionName\s+["\'][^"\']+["\']', 'versionName "1.2.5"', s, count=1)
           if code_count != 1 or name_count != 1:
               raise SystemExit("Could not update Android versionCode/versionName.")
           p.write_text(s)
@@ -166,6 +166,6 @@ jobs:
       - name: Upload signed release APK
         uses: actions/upload-artifact@v4
         with:
-          name: ivi-farmer-1.2.4-release-signed
+          name: ivi-farmer-1.2.5-release-signed
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
