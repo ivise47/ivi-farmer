@@ -389,3 +389,11 @@
  font-size:calc(1em * var(--font-scale,1));
 }
 .tree-fallback-vector{display:none}
+
+.plant-card strong,.supply-card strong{font-size:calc(13px * var(--font-scale,1))}
+.plant-card>span,.plant-card>small,.supply-card>span,.supply-card p{font-size:calc(10px * var(--font-scale,1))}
+.detail-tile strong,.log-item strong,.task-card strong,.setting-row strong{font-size:calc(12px * var(--font-scale,1))}
+.detail-tile small,.log-item small,.log-item p,.task-card small,.task-card p,.setting-row small{font-size:calc(10px * var(--font-scale,1))}
+.setting-button,.picker-trigger,.picker-options button{font-size:calc(12px * var(--font-scale,1))}
+.page-heading h1{font-size:calc(21px * var(--font-scale,1))}
+.section-subhead h2{font-size:calc(14px * var(--font-scale,1))}
