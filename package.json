@@ -1,6 +1,6 @@
 {
   "name": "ivi-farmer",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,8 +11,7 @@
   "dependencies": {
     "@capacitor/android": "^7.4.3",
     "@capacitor/core": "^7.4.3",
-    "@capacitor/local-notifications": "^7.0.2",
-    "@capacitor/app": "^7.0.2"
+    "@capacitor/local-notifications": "^7.0.2"
   },
   "devDependencies": {
     "@capacitor/cli": "^7.4.3",
