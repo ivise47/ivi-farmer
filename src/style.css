@@ -403,41 +403,32 @@
 .field-area textarea:focus{width:100%;height:118px;min-height:118px;align-self:stretch;text-align:right}
 
 
-/* Inline history: retain the original plant-detail screen and compact controls */
-.inline-history-section{margin:11px 0;padding:10px 11px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
-.inline-history-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.inline-history-head h2{margin:0;font-size:calc(12px * var(--font-scale,1));font-weight:850;color:var(--text)}
-.history-add-button{flex:none;padding:6px 10px;border:1px solid color-mix(in srgb,var(--green) 28%,var(--line));border-radius:10px;background:var(--soft);color:var(--green);font-size:10px;font-weight:800}
-.inline-history-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.inline-history-card{min-width:0;padding:8px 9px;border:1px solid var(--line);border-radius:11px;background:var(--bg);overflow-wrap:anywhere}
-.inline-history-card strong{display:block;font-size:calc(10px * var(--font-scale,1));line-height:1.8}
-.inline-history-card small{display:block;margin-top:3px;color:var(--muted);font-size:9px;line-height:1.7}
-.inline-history-card p{margin:4px 0 0;color:var(--muted);font-size:9px;line-height:1.7}
-.compact-empty{padding:7px 3px!important;font-size:10px!important}
-.inline-history-photo{display:flex;min-width:0;flex-direction:column;gap:4px;padding:4px;border:1px solid var(--line);border-radius:11px;background:var(--bg);overflow:hidden}
-.inline-history-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
-.inline-history-photo small{font-size:9px;color:var(--muted);text-align:center}
-.photo-thumb{display:flex;min-width:0;flex-direction:column;gap:3px;padding:3px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
-.photo-thumb img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
-.photo-thumb small{font-size:9px;color:var(--muted)}
-.compact-watering{padding:10px 12px}
-.compact-watering p{margin:5px 0;font-size:10px}
-
-/* Existing add/edit forms open as a bottom sheet, never as a replacement page */
-.modal-backdrop{align-items:flex-end!important;padding:0!important;background:rgba(4,17,10,.48);z-index:60}
-.modal{width:100%!important;max-width:620px!important;max-height:min(82dvh,760px)!important;margin:0 auto!important;padding:15px 16px calc(15px + env(safe-area-inset-bottom))!important;border-radius:22px 22px 0 0!important;overflow-y:auto!important;overscroll-behavior:contain}
-.modal:before{content:"";display:block;width:38px;height:4px;margin:-5px auto 13px;border-radius:9px;background:var(--line)}
-.modal-head{position:sticky;top:-15px;z-index:2;padding:8px 0;background:var(--surface)}
-@media(min-width:600px){.modal-backdrop{align-items:flex-end!important}.modal{border-radius:22px 22px 0 0!important}}
-
-/* Immersive photo: image fills the available screen, caption stays at the bottom */
-.photo-viewer{position:fixed;z-index:100;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:#050706;backdrop-filter:none}
-.photo-fullscreen-image{display:block;flex:1 1 auto;width:100%;height:100%;min-height:0;max-height:none;object-fit:contain;background:#050706}
-.photo-viewer-caption{flex:none;display:flex;flex-direction:column;gap:7px;padding:12px 16px 15px;background:var(--surface);color:var(--text);border-radius:17px 17px 0 0;box-shadow:0 -8px 25px rgba(0,0,0,.2)}
-.photo-caption-top{display:flex;align-items:center;gap:10px}
-.photo-caption-top strong{font-size:13px}
-.photo-caption-top small{margin-inline-start:auto;color:var(--muted);font-size:10px}
-.photo-caption-top .close-button{flex:none}
-.photo-viewer-caption p{margin:0;max-height:22dvh;overflow:auto;color:var(--text);font-size:11px;line-height:1.9;white-space:pre-wrap}
-.photo-viewer-actions{display:flex;gap:8px;margin-top:2px}
-.photo-viewer-actions button{flex:1;min-height:36px}
+/* History belongs inside the selected action's bottom sheet, not on the plant page */
+.history-sheet-backdrop{position:fixed;inset:0;z-index:45;display:flex;align-items:flex-end;justify-content:center;padding:0;background:rgba(5,20,12,.48);backdrop-filter:blur(3px)}
+.history-sheet{display:flex;flex-direction:column;width:min(100%,620px);max-height:min(78dvh,720px);padding:10px 15px calc(12px + env(safe-area-inset-bottom));border:1px solid var(--line);border-bottom:0;border-radius:23px 23px 0 0;background:var(--surface);color:var(--text);box-shadow:0 -14px 45px rgba(0,0,0,.18);animation:historySheetIn .2s ease-out}
+@keyframes historySheetIn{from{transform:translateY(35px);opacity:.75}to{transform:translateY(0);opacity:1}}
+.history-sheet-handle{width:38px;height:4px;flex:none;margin:0 auto 13px;border-radius:8px;background:var(--line)}
+.history-sheet-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.history-sheet-header>div{min-width:0}
+.history-sheet-header small{display:block;color:var(--muted);font-size:10px;margin-bottom:3px}
+.history-sheet-header h2{margin:0;font-size:16px;font-weight:850}
+.history-sheet-count{flex:none;padding:9px 2px 7px;color:var(--muted);font-size:10px}
+.history-sheet-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 0 12px}
+.history-sheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.history-sheet-card{display:flex;min-width:0;flex-direction:column;gap:6px;padding:9px;border:1px solid var(--line);border-radius:15px;background:var(--bg);overflow:hidden}
+.history-sheet-icon{display:grid;place-items:center;width:100%;height:78px;border-radius:10px;background:var(--soft);font-size:24px;overflow:hidden}
+.history-sheet-icon img{width:100%;height:100%;object-fit:cover}
+.history-sheet-card-copy{min-width:0}
+.history-sheet-card-copy strong{display:block;font-size:11px;line-height:1.8;overflow-wrap:anywhere}
+.history-sheet-card-copy small{display:block;margin-top:2px;color:var(--muted);font-size:9px;line-height:1.7}
+.history-sheet-card-copy p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.8;overflow-wrap:anywhere}
+.history-photo-open{align-self:stretch;padding:6px;border:0;border-radius:9px;background:var(--soft);color:var(--green);font-size:10px;font-weight:700}
+.history-sheet-empty{display:flex;min-height:155px;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;color:var(--muted)}
+.history-sheet-empty span{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--soft);font-size:21px}
+.history-sheet-empty strong{color:var(--text);font-size:12px}
+.history-sheet-empty small{font-size:10px}
+.history-sheet-footer{flex:none;padding-top:10px;border-top:1px solid var(--line)}
+.history-sheet-footer .primary-button{width:100%;min-height:42px}
+.modal-backdrop{z-index:80}
+@media(min-width:600px){.history-sheet-backdrop{align-items:flex-end}.history-sheet{max-height:min(75dvh,680px);border-radius:23px 23px 0 0}}
+@media(max-width:360px){.history-sheet{padding-inline:11px}.history-sheet-grid{gap:7px}.history-sheet-card{padding:7px}.history-sheet-icon{height:66px}}
